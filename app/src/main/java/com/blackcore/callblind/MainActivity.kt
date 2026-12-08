@@ -51,7 +51,38 @@ class MainActivity : AppCompatActivity() {
         setupModeSelection()
         setupSideTabSize()
         setupSideTabPosition()
+        setupSideTabVisible()
         updateUI()
+    }
+
+    private fun setupSideTabVisible() {
+        val show = findViewById<TextView>(R.id.tvTabShow)
+        val hide = findViewById<TextView>(R.id.tvTabHide)
+        val dependent = listOf(
+            findViewById<View>(R.id.rowSideTabPosition),
+            findViewById<View>(R.id.rowSideTabSize)
+        )
+        fun render() {
+            val hidden = prefs.getBoolean("side_tab_hidden", false)
+            listOf(show to !hidden, hide to hidden).forEach { (tv, selected) ->
+                tv.setTextColor(if (selected) 0xFF90CAF9.toInt() else 0x66FFFFFF)
+                tv.setTypeface(null, if (selected) android.graphics.Typeface.BOLD else android.graphics.Typeface.NORMAL)
+            }
+            dependent.forEach { it.alpha = if (hidden) 0.4f else 1f }
+        }
+        fun choose(visible: Boolean) {
+            val svc = BlindAccessibilityService.instance
+            if (svc != null) svc.setSideTabVisible(visible)
+            else prefs.edit().putBoolean("side_tab_hidden", !visible).apply()
+            if (!visible && !isAutoMode()) {
+                android.widget.Toast.makeText(this, getString(R.string.side_tab_hidden_basic_warn),
+                    android.widget.Toast.LENGTH_LONG).show()
+            }
+            render()
+        }
+        show.setOnClickListener { choose(true) }
+        hide.setOnClickListener { choose(false) }
+        render()
     }
 
     private fun setupSideTabPosition() {
@@ -163,6 +194,13 @@ class MainActivity : AppCompatActivity() {
         prefs.edit().putString("mode", mode).apply()
         setupModeSelection()
         BlindAccessibilityService.instance?.onModeChanged()
+        // Basic mode is useless without the side tab, so bring it back.
+        if (mode == "basic" && prefs.getBoolean("side_tab_hidden", false)) {
+            val svc = BlindAccessibilityService.instance
+            if (svc != null) svc.setSideTabVisible(true)
+            else prefs.edit().putBoolean("side_tab_hidden", false).apply()
+            setupSideTabVisible()
+        }
     }
 
     private fun setupModeSelection() {

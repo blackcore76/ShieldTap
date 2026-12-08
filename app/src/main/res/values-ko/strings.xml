@@ -36,12 +36,16 @@
 
     <string name="btn_on">ShieldTap 켜기</string>
     <string name="btn_off">닫기</string>
-    <string name="version_text">ShieldTap v1.0.5</string>
+    <string name="version_text">ShieldTap v1.0.6</string>
 
     <string name="update_title">새 버전이 있어요</string>
     <string name="update_body">Play 스토어에서 업데이트해 주세요.</string>
     <string name="update_action">업데이트</string>
     <!-- Side Tab -->
+    <string name="side_tab_visibility">사이드 탭</string>
+    <string name="side_tab_show">보이기</string>
+    <string name="side_tab_hide">감추기</string>
+    <string name="side_tab_hidden_basic_warn">기본 모드에서는 사이드 탭이 있어야 켤 수 있어요. 통화 때 자동으로 켜려면 플러스를 고르세요.</string>
     <string name="side_tab_position">사이드 탭 위치</string>
     <string name="side_tab_left">왼쪽</string>
     <string name="side_tab_right">오른쪽</string>

@@ -36,12 +36,16 @@
 
     <string name="btn_on">Turn On ShieldTap</string>
     <string name="btn_off">Close</string>
-    <string name="version_text">ShieldTap v1.0.5</string>
+    <string name="version_text">ShieldTap v1.0.6</string>
 
     <string name="update_title">A new version is available</string>
     <string name="update_body">Please update it on the Play Store.</string>
     <string name="update_action">Update</string>
     <!-- Side Tab -->
+    <string name="side_tab_visibility">Side tab</string>
+    <string name="side_tab_show">Show</string>
+    <string name="side_tab_hide">Hide</string>
+    <string name="side_tab_hidden_basic_warn">In Basic mode you need the side tab to turn it on. Choose Plus to turn on automatically during calls.</string>
     <string name="side_tab_position">Side tab position</string>
     <string name="side_tab_left">Left</string>
     <string name="side_tab_right">Right</string>

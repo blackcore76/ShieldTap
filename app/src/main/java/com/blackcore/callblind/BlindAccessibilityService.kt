@@ -197,6 +197,8 @@ class BlindAccessibilityService : AccessibilityService() {
 
     private fun showSideTab() {
         if (sideTabView != null) return
+        if (getSharedPreferences("shieldtap_prefs", Context.MODE_PRIVATE)
+                .getBoolean("side_tab_hidden", false)) return
         val wm = getSystemService(WINDOW_SERVICE) as WindowManager
 
         val prefs = getSharedPreferences("shieldtap_prefs", Context.MODE_PRIVATE)
@@ -343,6 +345,13 @@ class BlindAccessibilityService : AccessibilityService() {
         if (sideTabView == null || isTabExpanded || moveMode || isSwipingTab) return
         hideSideTab()
         showSideTab()
+    }
+
+    fun setSideTabVisible(visible: Boolean) {
+        getSharedPreferences("shieldtap_prefs", Context.MODE_PRIVATE)
+            .edit().putBoolean("side_tab_hidden", !visible).apply()
+        if (!visible) hideSideTab()
+        else if (!isBlindActive) showSideTab()
     }
 
     fun setSideTabLeft(left: Boolean) {
