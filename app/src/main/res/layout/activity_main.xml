@@ -520,6 +520,37 @@
 
         </LinearLayout>
 
+        <!-- Legal links -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvPrivacy"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minHeight="40dp"
+                android:gravity="center"
+                android:paddingHorizontal="10dp"
+                android:text="@string/privacy_link"
+                android:textColor="#FF90CAF9"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/tvLicenses"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minHeight="40dp"
+                android:gravity="center"
+                android:paddingHorizontal="10dp"
+                android:text="@string/licenses_title"
+                android:textColor="#FF90CAF9"
+                android:textSize="12sp" />
+        </LinearLayout>
+
         <!-- Version -->
         <TextView
             android:layout_width="match_parent"

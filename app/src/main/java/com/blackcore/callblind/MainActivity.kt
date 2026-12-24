@@ -29,10 +29,6 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        if (BlindAccessibilityService.instance != null) {
-            requestBatteryOptimizationExemption()
-        }
-
         setContentView(R.layout.activity_main)
 
         billing = BillingManager(this) { entitled ->
@@ -47,6 +43,9 @@ class MainActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.tvUsageGuide).setOnClickListener {
             showUsageGuideDialog()
         }
+
+        findViewById<TextView>(R.id.tvPrivacy).setOnClickListener { openPrivacyPolicy() }
+        findViewById<TextView>(R.id.tvLicenses).setOnClickListener { showLicensesDialog() }
 
         setupModeSelection()
         setupSideTabSize()
@@ -263,7 +262,7 @@ class MainActivity : AppCompatActivity() {
             if (isServiceActive) {
                 finish()
             } else {
-                openAccessibilitySettings()
+                showAccessibilityDisclosure()
             }
         }
         btnOff.setOnClickListener {
@@ -317,7 +316,7 @@ class MainActivity : AppCompatActivity() {
 
         rowAccessibility.setOnClickListener {
             if (!isServiceActive) {
-                openAccessibilitySettings()
+                showAccessibilityDisclosure()
             }
         }
         rowPhoneState.setOnClickListener {
@@ -330,12 +329,45 @@ class MainActivity : AppCompatActivity() {
             }
         }
         rowBattery.setOnClickListener {
-            if (!hasBatteryExemption) {
-                startActivity(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS).apply {
-                    data = Uri.parse("package:$packageName")
-                })
-            }
+            if (!hasBatteryExemption) openBatterySettings()
         }
+    }
+
+    // Play policy: explain the accessibility use and get consent before sending the user to settings.
+    private fun showAccessibilityDisclosure() {
+        AlertDialog.Builder(this, R.style.Theme_CallBlind_Dialog)
+            .setTitle(R.string.disclosure_title)
+            .setMessage(R.string.disclosure_content)
+            .setPositiveButton(R.string.disclosure_agree) { _, _ -> openAccessibilitySettings() }
+            .setNegativeButton(R.string.disclosure_decline, null)
+            .show()
+    }
+
+    // App info screen: the user changes the battery setting there, no special permission needed.
+    private fun openBatterySettings() {
+        android.widget.Toast.makeText(this, R.string.battery_settings_hint, android.widget.Toast.LENGTH_LONG).show()
+        try {
+            startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
+        } catch (_: Exception) {
+            startActivity(Intent(Settings.ACTION_SETTINGS))
+        }
+    }
+
+    private fun openPrivacyPolicy() {
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(getString(R.string.privacy_url))))
+        } catch (_: Exception) {
+            android.widget.Toast.makeText(this, R.string.privacy_url, android.widget.Toast.LENGTH_LONG).show()
+        }
+    }
+
+    private fun showLicensesDialog() {
+        val apache = resources.openRawResource(R.raw.apache_license_2_0).bufferedReader().use { it.readText() }
+        AlertDialog.Builder(this, R.style.Theme_CallBlind_Dialog)
+            .setTitle(R.string.licenses_title)
+            .setMessage(getString(R.string.licenses_list) + "\n\n" + apache)
+            .setPositiveButton(R.string.usage_guide_close, null)
+            .show()
     }
 
     private fun openAccessibilitySettings() {
@@ -380,15 +412,6 @@ class MainActivity : AppCompatActivity() {
         ) {
             BlindAccessibilityService.instance?.registerCallStateFromActivity()
             updateUI()
-        }
-    }
-
-    private fun requestBatteryOptimizationExemption() {
-        val pm = getSystemService(POWER_SERVICE) as PowerManager
-        if (!pm.isIgnoringBatteryOptimizations(packageName)) {
-            startActivity(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS).apply {
-                data = Uri.parse("package:$packageName")
-            })
         }
     }
 

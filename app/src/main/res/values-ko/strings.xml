@@ -27,20 +27,29 @@
     <string name="perm_title">권한 상태</string>
     <string name="perm_accessibility">접근성 서비스</string>
     <string name="perm_phone_state">통화 감지 (플러스 전용)</string>
-    <string name="perm_battery">배터리 최적화 예외</string>
+    <string name="perm_battery">배터리 최적화 예외 (선택)</string>
     <string name="perm_active">활성</string>
     <string name="perm_inactive">비활성 — 설정하기</string>
     <string name="perm_granted">허용됨</string>
-    <string name="perm_not_granted">미허용 — 허용하기</string>
+    <string name="perm_not_granted">미허용 — 설정하기</string>
     <string name="perm_not_needed">불필요</string>
 
     <string name="btn_on">ShieldTap 켜기</string>
     <string name="btn_off">닫기</string>
-    <string name="version_text">ShieldTap v1.0.6</string>
+    <string name="version_text">ShieldTap v1.0.7</string>
 
     <string name="update_title">새 버전이 있어요</string>
     <string name="update_body">Play 스토어에서 업데이트해 주세요.</string>
     <string name="update_action">업데이트</string>
+    <string name="disclosure_title">접근성 서비스 사용 안내</string>
+    <string name="disclosure_content">ShieldTap은 Android 접근성 서비스(AccessibilityService API)를 사용해요.\n\n■ 사용하는 목적\n다른 앱 화면 위에 터치 차단 블라인드와 사이드 탭 버튼을 띄우는 데에만 사용해요.\n\n■ 데이터\n화면 내용, 입력 내용, 개인정보를 읽거나 수집·저장·공유하지 않아요.\n\n동의하면 접근성 설정 화면이 열려요. 거기서 ShieldTap을 직접 켜 주세요.</string>
+    <string name="disclosure_agree">동의하고 설정 열기</string>
+    <string name="disclosure_decline">동의 안 함</string>
+    <string name="battery_settings_hint">\"배터리\"에서 \"제한 없음\"을 선택해 주세요</string>
+    <string name="privacy_link">개인정보처리방침</string>
+    <string name="privacy_url">https://blackcore76.github.io/ShieldTap/privacy-policy.html</string>
+    <string name="licenses_title">오픈소스 라이선스</string>
+    <string name="licenses_list">이 앱은 다음 소프트웨어를 사용해요.\n\n[Apache License 2.0]\n· AndroidX (Android Jetpack) — © The Android Open Source Project\n· Material Components for Android, Material icons — © Google LLC\n· Kotlin, kotlinx.coroutines, JetBrains annotations — © JetBrains s.r.o.\n· Guava ListenableFuture, Error Prone annotations — © Google LLC\n\n[Google 약관]\n· Google Play services (basement, tasks) — Android SDK License\n  developer.android.com/studio/terms\n· Play In-App Updates (app-update, core-common) — Play Core SDK Terms\n  developer.android.com/guide/playcore/license\n\n아래는 Apache License 2.0 전문이에요.</string>
     <!-- Side Tab -->
     <string name="side_tab_visibility">사이드 탭</string>
     <string name="side_tab_show">보이기</string>

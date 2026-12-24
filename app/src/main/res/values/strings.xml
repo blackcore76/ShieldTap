@@ -27,20 +27,29 @@
     <string name="perm_title">Permission Status</string>
     <string name="perm_accessibility">Accessibility Service</string>
     <string name="perm_phone_state">Call Detection (Plus only)</string>
-    <string name="perm_battery">Battery Optimization Exemption</string>
+    <string name="perm_battery">Battery exemption (optional)</string>
     <string name="perm_active">Active</string>
     <string name="perm_inactive">Inactive — Set up</string>
     <string name="perm_granted">Granted</string>
-    <string name="perm_not_granted">Not granted — Grant</string>
+    <string name="perm_not_granted">Not granted — Set up</string>
     <string name="perm_not_needed">Not needed</string>
 
     <string name="btn_on">Turn On ShieldTap</string>
     <string name="btn_off">Close</string>
-    <string name="version_text">ShieldTap v1.0.6</string>
+    <string name="version_text">ShieldTap v1.0.7</string>
 
     <string name="update_title">A new version is available</string>
     <string name="update_body">Please update it on the Play Store.</string>
     <string name="update_action">Update</string>
+    <string name="disclosure_title">Use of the Accessibility Service</string>
+    <string name="disclosure_content">ShieldTap uses the Android AccessibilityService API.\n\n■ Purpose\nIt is used only to show the touch-blocking blind and the side tab button on top of other apps.\n\n■ Data\nIt does not read, collect, store, or share screen content, input, or personal information.\n\nIf you agree, Accessibility settings will open. Turn on ShieldTap there yourself.</string>
+    <string name="disclosure_agree">Agree and open settings</string>
+    <string name="disclosure_decline">Don\'t agree</string>
+    <string name="battery_settings_hint">Open \"Battery\" and choose \"Unrestricted\"</string>
+    <string name="privacy_link">Privacy Policy</string>
+    <string name="privacy_url">https://blackcore76.github.io/ShieldTap/privacy-policy.html</string>
+    <string name="licenses_title">Open source licenses</string>
+    <string name="licenses_list">This app uses the following software.\n\n[Apache License 2.0]\n· AndroidX (Android Jetpack) — © The Android Open Source Project\n· Material Components for Android, Material icons — © Google LLC\n· Kotlin, kotlinx.coroutines, JetBrains annotations — © JetBrains s.r.o.\n· Guava ListenableFuture, Error Prone annotations — © Google LLC\n\n[Google terms]\n· Google Play services (basement, tasks) — Android SDK License\n  developer.android.com/studio/terms\n· Play In-App Updates (app-update, core-common) — Play Core SDK Terms\n  developer.android.com/guide/playcore/license\n\nThe full text of the Apache License 2.0 follows.</string>
     <!-- Side Tab -->
     <string name="side_tab_visibility">Side tab</string>
     <string name="side_tab_show">Show</string>
